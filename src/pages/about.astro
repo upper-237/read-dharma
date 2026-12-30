@@ -2,11 +2,12 @@
 import Base from "../layouts/Base.astro";
 import { Content } from "../content/about.md";
 import { Content as Comments } from "../content/about-comments.md";
-import { COMMENTS_SERVER, SITE } from "../site";
+import { Content as Analytics } from "../content/about-analytics.md";
+import { ANALYTICS_SERVER, COMMENTS_SERVER, SITE } from "../site";
 ---
 <Base title={`关于本站，${SITE}`} description={`${SITE}是个人学习佛法经论的笔记，仅代表个人见解。`} current="about">
   <main id="main" class="about">
     <h1>关于本站</h1>
-    <div class="prose"><Content />{COMMENTS_SERVER && <><span id="comments-privacy"></span><Comments /></>}</div>
+    <div class="prose"><Content />{COMMENTS_SERVER && <><span id="comments-privacy"></span><Comments /></>}{ANALYTICS_SERVER && <Analytics />}</div>
   </main>
 </Base>

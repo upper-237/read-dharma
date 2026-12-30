@@ -57,6 +57,15 @@ chapters:
 - **不要写进仓库**：数据库连接字符串和管理密码。
 - **说明文字**：读者看到的隐私说明在 `src/content/about-comments.md`。
 
+## 访问统计
+
+用 [GoatCounter](https://www.goatcounter.com)，数字在 <https://read-dharma.goatcounter.com> 登录后查看，不在网站上显示。
+
+- **怎么算**：同一个人短时间内反复打开同一篇，只算一次。
+- **不统计自己**：打开 <https://upper-237.github.io/read-dharma/#toggle-goatcounter>，这个浏览器以后就不计入；再打开一次恢复。每个浏览器要各做一次。
+- **开关**：地址填在 `src/site.ts` 的 `ANALYTICS_SERVER`，留空则不统计。本地预览不计入。
+- **说明文字**：读者看到的隐私说明在 `src/content/about-analytics.md`。
+
 ## 本地预览
 
 需要 Node 22.23.4 以上。

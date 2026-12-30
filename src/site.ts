@@ -23,5 +23,8 @@ export const TAGS = [
 export const COMMENTS_SERVER: string = 
   import.meta.env.PUBLIC_COMMENTS_SERVER ?? "https://twikoo-netlify-s0g6.netlify.app/.netlify/functions/twikoo";
 
+/** 访问统计（GoatCounter）的接收地址。留空则不统计，“关于本站”也不显示相应说明。 */
+export const ANALYTICS_SERVER: string = "https://read-dharma.goatcounter.com/count";
+
 /** 站内链接，自动带上 base。 */
 export const url = (path = "") => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path}`;

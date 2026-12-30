@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
-import { SITE, TAGLINE, VERSE, url } from "../site";
+import { ANALYTICS_SERVER, SITE, TAGLINE, VERSE, url } from "../site";
 
 interface Props { title: string; description: string; verse?: boolean; current?: "posts" | "about" }
 const { title, description, verse = false, current } = Astro.props;
@@ -23,7 +23,7 @@ const { title, description, verse = false, current } = Astro.props;
 })();
 </script>
 </head>
-<body>
+<body data-analytics={ANALYTICS_SERVER || undefined}>
 <a class="skip" href="#main">跳到正文</a>
 <header class="mast">
   <a class="name" href={url()}><Icon name="wheel" />{SITE}</a>
@@ -41,5 +41,6 @@ const { title, description, verse = false, current } = Astro.props;
 <slot />
 <footer class="foot meta"><p>{SITE}，{TAGLINE}。</p></footer>
 <script src="../scripts/theme.js"></script>
+<script src="../scripts/analytics.js"></script>
 </body>
 </html>
