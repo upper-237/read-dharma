@@ -49,7 +49,7 @@ chapters:
 
 ## 留言
 
-文章末尾的留言用 [Twikoo](https://twikoo.js.org)，服务部署在 Netlify，数据存在 MongoDB Atlas。
+文章末尾的留言用 [Twikoo](https://twikoo.js.org)，服务部署在 Netlify，数据存在 MongoDB Atlas。搭建过程见[留言框教程](docs/comments-setup.md)。
 
 - **开关**：地址填在 `src/site.ts` 的 `COMMENTS_SERVER`，留空则全站不显示留言。
 - **审核**：先审后发。在任意文章的留言区点小齿轮，用管理密码登录，在“评论管理”里点“显示”即公开，点“删除”即删除。
