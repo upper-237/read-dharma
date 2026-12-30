@@ -45,6 +45,8 @@ chapters:
 | 凡例、说明 | `<p class="remark">说明文字</p>` |
 | 文中的 `<` | 写成 `\<`，否则会被当成 HTML 标签 |
 
+“关于本站”的文字在 `src/content/about.md`，直接修改即可。
+
 ## 本地预览
 
 需要 Node 22.23.4 以上。

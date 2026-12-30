@@ -11,7 +11,7 @@ const months = [...Map.groupBy(posts, (p) => p.data.date.toISOString().slice(0, 
 }));
 const counts = TAGS.map((t) => ({ ...t, n: posts.filter((p) => p.tags.includes(t)).length }));
 ---
-<Base title={`${SITE}，${TAGLINE}`} description={TAGLINE} verse>
+<Base title={`${SITE}，${TAGLINE}`} description={TAGLINE} verse current="posts">
   <div class="hero"><Icon name="wheel" /><h1>{SITE}</h1><p>{TAGLINE}</p></div>
   <main id="main" class="home" data-index={url("search.json")}>
     <details class="filter panel" open>
