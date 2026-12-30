@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Card from "../components/Card.astro";
+import Icon from "../components/Icon.astro";
+import { SITE, TAGLINE, TAGS, url } from "../site";
+import { allPosts, monthText } from "../lib/posts";
+
+const posts = await allPosts();
+const months = [...Map.groupBy(posts, (p) => p.data.date.toISOString().slice(0, 7))].map(([id, list]) => ({
+  id: `m${id}`, label: monthText(list[0].data.date), list,
+}));
+const counts = TAGS.map((t) => ({ ...t, n: posts.filter((p) => p.tags.includes(t)).length }));
+---
+<Base title={`${SITE}，${TAGLINE}`} description={TAGLINE} verse>
+  <div class="hero"><Icon name="wheel" /><h1>{SITE}</h1><p>{TAGLINE}</p></div>
+  <main id="main" class="home" data-index={url("search.json")}>
+    <details class="filter panel" open>
+      <summary><span class="panel-title"><Icon name="tag" />标签筛选</span></summary>
+      <ul>
+        {counts.map((t) => (
+          <li><label class:list={[{ empty: !t.n }]}>
+            <input type="checkbox" value={t.id} style={`--tag-color:${t.color}`} disabled={!t.n}>{t.name}<span class="n">{t.n}</span>
+          </label></li>
+        ))}
+      </ul>
+      <button type="button" class="clear" hidden>清除筛选</button>
+    </details>
+    <div>
+      <p class="result-count meta" aria-live="polite"></p>
+      {months.map((m) => (
+        <section class="month" id={m.id}>
+          <h2>{m.label}<span>{m.list.length} 篇</span></h2>
+          {m.list.map((post) => <Card post={post} />)}
+        </section>
+      ))}
+      <div class="no-results" hidden><p>没有符合条件的文章。</p><button type="button" class="clear">清除筛选</button></div>
+    </div>
+    <nav class="timeline" aria-label="时间线">
+      <p class="panel-title"><Icon name="clock" />时间线</p>
+      <ol>{months.map((m) => <li><a href={`#${m.id}`}>{m.label}<span>{m.list.length}</span></a></li>)}</ol>
+    </nav>
+  </main>
+</Base>
+<script src="../scripts/home.js"></script>

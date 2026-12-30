@@ -1,0 +1,47 @@
+---
+import Base from "../../layouts/Base.astro";
+import Icon from "../../components/Icon.astro";
+import Tags from "../../components/Tags.astro";
+import { SITE, url } from "../../site";
+import { allPosts, dateText, type Post } from "../../lib/posts";
+import { mark, title } from "../../lib/text.mjs";
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((post, i) => ({ params: { id: post.id }, props: { post, newer: posts[i - 1], older: posts[i + 1] } }));
+}
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
+const { data, Content } = post;
+const around = [["上一篇", older], ["下一篇", newer]] as const;
+---
+<Base title={`${data.title}，${SITE}`} description={data.excerpt}>
+  <div slot="tools" class="size-toggle" role="group" aria-label="字号">
+    <button type="button" data-size="m" aria-pressed="true">标准</button><button type="button" data-size="l" aria-pressed="false">大字</button>
+  </div>
+  <main id="main" class:list={["article", { "no-notes": !post.hasNotes }]}>
+    <header class="article-head">
+      <h1 set:html={title(data.title)} />
+      {data.subtitle && <p class="subtitle" set:html={mark(data.subtitle)} />}
+      <p class="meta">{dateText(data.date)}，{post.length}{data.note && <><br><Fragment set:html={mark(data.note)} /></>}</p>
+      <Tags tags={post.tags} />
+    </header>
+    {post.toc.length > 0 && (
+      <details class="toc panel" open>
+        <summary><span class="panel-title"><Icon name="list" />目次</span></summary>
+        <ol>
+          {post.toc.map((t) => (
+            <li><a href={`#${t.id}`}>{t.key && <span class="chapter-no">{t.key}</span>}<span><span class="label" set:html={mark(t.short)} /></span></a></li>
+          ))}
+        </ol>
+      </details>
+    )}
+    <div class="prose">
+      <Content />
+      {around.map(([word, p]) => p && <p class="adjacent">{word}<a href={url(`posts/${p.id}/`)} set:html={title(p.data.title)} /></p>)}
+    </div>
+    <aside class="sidenotes" aria-hidden="true"></aside>
+  </main>
+  <button type="button" class="to-top" aria-label="回到顶部" title="回到顶部"><Icon name="up" /></button>
+</Base>
+<script src="../../scripts/page.js"></script>

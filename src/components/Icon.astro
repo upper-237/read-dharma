@@ -1,0 +1,13 @@
+---
+const ICONS = {
+  wheel: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="8.3"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="1" fill="currentColor"/><path d="M15.00 12.00L22.00 12.00M14.12 14.12L19.07 19.07M12.00 15.00L12.00 22.00M9.88 14.12L4.93 19.07M9.00 12.00L2.00 12.00M9.88 9.88L4.93 4.93M12.00 9.00L12.00 2.00M14.12 9.88L19.07 4.93"/><circle cx="22.00" cy="12.00" r=".75" fill="currentColor"/><circle cx="19.07" cy="19.07" r=".75" fill="currentColor"/><circle cx="12.00" cy="22.00" r=".75" fill="currentColor"/><circle cx="4.93" cy="19.07" r=".75" fill="currentColor"/><circle cx="2.00" cy="12.00" r=".75" fill="currentColor"/><circle cx="4.93" cy="4.93" r=".75" fill="currentColor"/><circle cx="12.00" cy="2.00" r=".75" fill="currentColor"/><circle cx="19.07" cy="4.93" r=".75" fill="currentColor"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+  contrast: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/>',
+  tag: '<path d="M4 4h7.5l8.5 8.5-7.5 7.5L4 11.500z"/><circle cx="8.300" cy="8.300" r="1.200"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.300l3.500 2"/>',
+  up: '<path d="M12 19V6M6 11.500l6-6 6 6"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/>',
+};
+interface Props { name: keyof typeof ICONS }
+---
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[Astro.props.name]} />

@@ -1,0 +1,7 @@
+---
+import { TAGS, url } from "../site";
+interface Props { tags: typeof TAGS }
+---
+<div class="tags">
+  {Astro.props.tags.map((t) => <a href={url(`?t=${t.id}`)} style={`--tag-color:${t.color}`}>{t.name}</a>)}
+</div>

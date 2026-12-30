@@ -1,0 +1,41 @@
+---
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { SITE, TAGLINE, VERSE, url } from "../site";
+
+interface Props { title: string; description: string; verse?: boolean }
+const { title, description, verse = false } = Astro.props;
+---
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}>
+<link rel="icon" href={url("favicon.svg")} type="image/svg+xml">
+<script is:inline>
+(() => {
+  const d = document.documentElement.dataset, get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  d.theme = get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  d.size = get("text-size") || "m";
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="mast">
+  <a class="name" href={url()}><Icon name="wheel" />{SITE}</a>
+  {verse && <p class="verse">{VERSE.map((v) => <span>{v}</span>)}</p>}
+  <form class="search" action={url()} role="search">
+    <Icon name="search" /><input type="search" name="q" placeholder="搜索文章" aria-label="搜索文章">
+  </form>
+  <slot name="tools" />
+  <button type="button" class="icon-button theme-toggle" aria-label="切换深浅色" title="切换深浅色"><Icon name="contrast" /></button>
+</header>
+<slot />
+<footer class="foot meta"><p>{SITE}，{TAGLINE}。</p></footer>
+<script src="../scripts/theme.js"></script>
+</body>
+</html>

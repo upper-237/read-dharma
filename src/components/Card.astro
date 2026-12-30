@@ -1,0 +1,21 @@
+---
+import Tags from "./Tags.astro";
+import { url } from "../site";
+import { dateText, type Post } from "../lib/posts";
+import { mark, title } from "../lib/text.mjs";
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const href = url(`posts/${post.id}/`);
+const chapterName = (key: string) => (/^[一二三四五六七八九十]+$/.test(key) ? `第${key}章` : key);
+---
+<article class="card" data-slug={post.id} data-t={post.tags.map((t) => t.id).join(" ")} style={`--tag-color:${post.tags[0]?.color ?? "var(--line)"}`}>
+  <h3><a href={href} set:html={title(post.data.title)} /></h3>
+  <p set:html={mark(post.data.excerpt)} />
+  {post.parts.length > 0 && (
+    <ul class="matched-chapters" hidden>
+      {post.parts.map((p) => <li data-t={p.tag}><span>{chapterName(p.key)}</span><a href={`${href}#${p.id}`} set:html={mark(p.short)} /></li>)}
+    </ul>
+  )}
+  <footer><Tags tags={post.tags} /><p class="meta">{dateText(post.data.date)}，{post.length}</p></footer>
+</article>
