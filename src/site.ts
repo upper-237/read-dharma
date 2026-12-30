@@ -20,7 +20,8 @@ export const TAGS = [
  * 留言服务（Twikoo）的地址，形如 https://xxx.netlify.app/.netlify/functions/twikoo
  * 留空时文章页不显示留言。这个地址本来就会出现在网页里，不是密钥；数据库连接字符串才是，不要写进仓库。
  */
-export const COMMENTS_SERVER: string = import.meta.env.PUBLIC_COMMENTS_SERVER ?? "";
+export const COMMENTS_SERVER: string = 
+  import.meta.env.PUBLIC_COMMENTS_SERVER ?? "https://twikoo-netlify-s0g6.netlify.app/.netlify/functions/twikoo";
 
 /** 站内链接，自动带上 base。 */
 export const url = (path = "") => `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path}`;

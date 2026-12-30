@@ -1,10 +1,12 @@
 ---
+import { url } from "../site";
+
 interface Props { server: string; path: string }
 const { server, path } = Astro.props;
 ---
 <section class="comments" id="comments" data-server={server} data-path={path}>
   <h2>留言</h2>
-  <p class="meta">欢迎指正。留言经站长看过后才会公开，邮箱选填，不会显示在页面上。</p>
+  <p class="meta">欢迎指正。留言经站长看过后才会公开，邮箱可以不填。<a href={url("about/#comments-privacy")}>留言说明</a></p>
   <div class="comments-box"><p class="meta comments-status">正在载入留言……</p></div>
   <noscript><p class="meta">留言功能需要开启 JavaScript。</p></noscript>
 </section>

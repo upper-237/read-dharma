@@ -213,7 +213,7 @@ sup { line-height: 0; font-size: .68em; vertical-align: .5em; }
 .comments { grid-column: 2; grid-row: 3; min-width: 0; margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); }
 .comments > h2 { font-size: 23px; line-height: 1.5; }
 .comments-box { margin-top: 18px; min-height: 120px; }
-.comments-box:has(.tk-admin.__show) { min-height: 680px; }
+.comments-box:has(.tk-admin.__show) .twikoo { min-height: 640px; }
 .comments .twikoo { color: var(--ink); font-size: 16px; line-height: 1.8; }
 .comments .twikoo :is(.tk-comments a, .tk-action-link, .tk-action-icon, .tk-submit-action-icon, .tk-icon) { color: var(--accent); }
 .comments .twikoo .tk-input__inner, .comments .twikoo .tk-textarea__inner { background: var(--surface); border-color: var(--line); color: var(--ink); font-family: inherit; }
