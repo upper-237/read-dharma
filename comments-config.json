@@ -1,0 +1,19 @@
+{
+  "SITE_NAME": "闻思学记",
+  "SITE_URL": "https://upper-237.github.io/read-dharma",
+  "CORS_ALLOW_ORIGIN": "https://upper-237.github.io,http://localhost:4321",
+  "AKISMET_KEY": "MANUAL_REVIEW",
+  "HIDE_SPAM": "true",
+  "DISPLAYED_FIELDS": "nick,mail",
+  "REQUIRED_FIELDS": "nick",
+  "LIMIT_LENGTH": "2000",
+  "LIMIT_PER_MINUTE": "5",
+  "MASTER_TAG": "站长",
+  "GRAVATAR_CDN": "upper-237.github.io/read-dharma/favicon.svg?",
+  "SHOW_IMAGE": "false",
+  "SHOW_EMOTION": "false",
+  "SHOW_DISLIKE": "false",
+  "SHOW_UA": "false",
+  "SHOW_REGION": "false",
+  "HIGHLIGHT": "false"
+}

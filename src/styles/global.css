@@ -148,7 +148,7 @@ em.zh { font: inherit; }
 .article-head h1 { font-size: clamp(25px, 2.5vw, 33px); line-height: 1.45; }
 .subtitle { font: 400 18px/1.8 var(--font-serif); margin-top: 6px; }
 .article-head .meta { margin: 14px 0 12px; }
-.toc { grid-column: 1; grid-row: 1 / 3; position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow: auto; font-size: 14.5px; line-height: 1.6; }
+.toc { grid-column: 1; grid-row: 1 / 4; position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow: auto; font-size: 14.5px; line-height: 1.6; }
 .toc summary { cursor: default; list-style: none; }
 .toc summary::-webkit-details-marker { display: none; }
 .toc ol { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
@@ -209,6 +209,31 @@ sup { line-height: 0; font-size: .68em; vertical-align: .5em; }
 .about h1 { font-size: 30px; line-height: 1.45; margin-bottom: 26px; }
 .about .prose h2 { margin-top: 1.9em; }
 
+/* 留言（Twikoo），配色跟随网站 */
+.comments { grid-column: 2; grid-row: 3; min-width: 0; margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line); }
+.comments > h2 { font-size: 23px; line-height: 1.5; }
+.comments-box { margin-top: 18px; min-height: 120px; }
+.comments-box:has(.tk-admin.__show) { min-height: 680px; }
+.comments .twikoo { color: var(--ink); font-size: 16px; line-height: 1.8; }
+.comments .twikoo :is(.tk-comments a, .tk-action-link, .tk-action-icon, .tk-submit-action-icon, .tk-icon) { color: var(--accent); }
+.comments .twikoo .tk-input__inner, .comments .twikoo .tk-textarea__inner { background: var(--surface); border-color: var(--line); color: var(--ink); font-family: inherit; }
+.comments .twikoo .tk-admin :is(.tk-input__inner, .tk-textarea__inner) { background: transparent; border-color: #9093994f; color: inherit; }
+.comments .twikoo :is(.tk-input__inner, .tk-textarea__inner):focus { border-color: var(--gold); }
+.comments .twikoo .tk-textarea__inner { font-size: 16px; line-height: 1.8; }
+.comments .twikoo .tk-button--primary, .comments .twikoo .tk-button--primary:not(.is-disabled):is(:hover, :focus, :active) { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.comments .twikoo .tk-tag-green, .comments .twikoo .tk-tag-blue { color: var(--accent); background: var(--chip); border-color: var(--line); }
+.comments .twikoo .tk-nick { font-family: var(--font-serif); font-weight: 700; }
+.comments .twikoo .tk-time { color: var(--muted); }
+.comments .twikoo .tk-footer { display: none; }
+.comments .twikoo .tk-button--primary.is-disabled, .comments .twikoo .tk-button--primary.is-disabled:is(:hover, :focus, :active) { background: var(--chip); border-color: var(--line); color: var(--muted); }
+.comments .twikoo .tk-sort-item { color: var(--muted); font-size: 14px; }
+.comments .twikoo .tk-sort-item:is(.__active, :hover, :focus) { color: var(--accent); }
+.comments .twikoo .tk-comments-title { font-family: var(--font-serif); font-size: 18px; }
+.comments .twikoo .tk-avatar { background: var(--chip); border-radius: 50%; }
+.comments .twikoo .tk-avatar img.tk-avatar-img { padding: 5px; } /* 头像统一为本站法轮，见 comments-config.json */
+.comments .twikoo .tk-avatar .tk-icon { color: var(--gold); }
+.comments .twikoo .tk-admin .tk-icon { color: inherit; }
+
 /* 图注与表格 */
 figcaption { font-size: 14.5px; line-height: 1.8; color: var(--muted); margin-top: 10px; }
 .table-wrap { margin: 1.8em 0; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
@@ -248,12 +273,13 @@ html[data-size="l"] .toc { font-size: 16px; }
   .timeline { display: none; }
   .article { grid-template-columns: minmax(0, calc(var(--body-size) * 41)) minmax(0, 232px); }
   .article.no-notes { grid-template-columns: minmax(0, calc(var(--body-size) * 46)); }
-  .article-head, .prose, .toc { grid-column: 1; }
+  .article-head, .prose, .toc, .comments { grid-column: 1; }
   .toc { grid-row: 2; position: static; max-height: none; margin-bottom: 36px; }
   .toc summary { cursor: pointer; }
   .toc summary .panel-title::after { content: ""; margin: 0 4px 0 auto; width: 8px; height: 8px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
   .toc[open] summary .panel-title::after { transform: rotate(-135deg); }
   .prose, .sidenotes { grid-row: 3; }
+  .comments { grid-row: 4; }
   .sidenotes { grid-column: 2; }
 }
 @media (max-width: 860px) {

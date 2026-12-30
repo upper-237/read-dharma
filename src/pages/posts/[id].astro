@@ -1,8 +1,9 @@
 ---
+import Comments from "../../components/Comments.astro";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import Tags from "../../components/Tags.astro";
-import { SITE, url } from "../../site";
+import { COMMENTS_SERVER, SITE, url } from "../../site";
 import { allPosts, dateText, type Post } from "../../lib/posts";
 import { mark, title } from "../../lib/text.mjs";
 
@@ -33,6 +34,7 @@ const around = [["上一篇", older], ["下一篇", newer]] as const;
           {post.toc.map((t) => (
             <li><a href={`#${t.id}`}>{t.key && <span class="chapter-no">{t.key}</span>}<span><span class="label" set:html={mark(t.short)} /></span></a></li>
           ))}
+          {COMMENTS_SERVER && <li><a href="#comments"><span><span class="label">留言</span></span></a></li>}
         </ol>
       </details>
     )}
@@ -41,6 +43,7 @@ const around = [["上一篇", older], ["下一篇", newer]] as const;
       {around.map(([word, p]) => p && <p class="adjacent">{word}<a href={url(`posts/${p.id}/`)} set:html={title(p.data.title)} /></p>)}
     </div>
     <aside class="sidenotes" aria-hidden="true"></aside>
+    {COMMENTS_SERVER && <Comments server={COMMENTS_SERVER} path={`/posts/${post.id}/`} />}
   </main>
   <button type="button" class="to-top" aria-label="回到顶部" title="回到顶部"><Icon name="up" /></button>
 </Base>

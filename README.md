@@ -47,6 +47,16 @@ chapters:
 
 “关于本站”的文字在 `src/content/about.md`，直接修改即可。
 
+## 留言
+
+文章末尾的留言用 [Twikoo](https://twikoo.js.org)，服务部署在 Netlify，数据存在 MongoDB Atlas。
+
+- **开关**：地址填在 `src/site.ts` 的 `COMMENTS_SERVER`，留空则全站不显示留言。
+- **审核**：先审后发。在任意文章的留言区点小齿轮，用管理密码登录，在“评论管理”里点“显示”即公开，点“删除”即删除。
+- **配置**：`comments-config.json` 是推荐配置。在管理面板的“导入”里，源系统选 Twikoo，选中这个文件，点“导入配置”。
+- **不要写进仓库**：数据库连接字符串和管理密码。
+- **说明文字**：读者看到的隐私说明在 `src/content/about-comments.md`。
+
 ## 本地预览
 
 需要 Node 22.23.4 以上。

@@ -17,6 +17,7 @@
     "rehype-raw": "^7.0.0",
     "remark-cjk-friendly": "^2.3.6",
     "subset-font": "^2.10.0",
+    "twikoo": "^2.0.23",
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
